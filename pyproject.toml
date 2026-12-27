@@ -3,3 +3,9 @@ name = "rag-against-the-machine"
 version = "0.1.0"
 requires-python = ">=3.10"
 dependencies = []
+
+[dependency-groups]
+dev = ["flake8", "mypy"]
+
+[tool.mypy]
+exclude = ['^(Project_files|data|rag-42-steps|weights)/']

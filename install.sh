@@ -9,19 +9,19 @@ fail() {
 command -v uv >/dev/null || fail "uv is required. Install uv and retry."
 cd "$(dirname "$0")"
 
-# Allow space for the current dependency-free environment and uv metadata.
-minimum_kib=65536
+# Reserve space for the environment, lint tools and download cache.
+minimum_mib=256
 storage=
 for base in "$HOME/goinfre" "$HOME"; do
     [ -d "$base" ] && [ -w "$base" ] || continue
     free_kib=$(df -Pk "$base" | awk 'NR == 2 {print $4}')
-    [ "${free_kib:-0}" -ge "$minimum_kib" ] || continue
+    [ "${free_kib:-0}" -ge "$((minimum_mib * 1024))" ] || continue
     if mkdir -p "$base/.rag-42" && [ -w "$base/.rag-42" ]; then
         storage="$base/.rag-42"
         break
     fi
 done
-[ -n "$storage" ] || fail "Need 64 MiB free in writable ~/goinfre or HOME."
+[ -n "$storage" ] || fail "Need $minimum_mib MiB free in writable ~/goinfre or HOME."
 
 # Separate checkouts may have different lockfiles. Share only the uv cache.
 checkout=$(pwd -P | sha256sum | cut -c1-16)

@@ -1,0 +1,2 @@
+[flake8]
+extend-exclude = .venv,.venv.local,.uv-cache,.cache,Project_files,data,rag-42-steps,weights
