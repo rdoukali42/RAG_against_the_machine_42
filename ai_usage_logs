@@ -1,0 +1,5 @@
+I wanted the install to work on another student’s 42 session too, so I had Codex write install.sh. It checks how much space is available and tries the student’s goinfre first. If that doesn’t work, it checks their home folder.
+
+For src/models.py, I had Codex to run another few tests. It caught a weird case where Pydantic could drop the sources and treat a question as unanswered if the answer was missing.
+
+
