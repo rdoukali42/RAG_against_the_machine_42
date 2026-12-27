@@ -3,3 +3,4 @@ I wanted the install to work on another student’s 42 session too, so I had Cod
 For src/models.py, I had Codex to run another few tests. It caught a weird case where Pydantic could drop the sources and treat a question as unanswered if the answer was missing.
 
 
+I also used Codex to write a few more tests and make some dummy files to test with.
