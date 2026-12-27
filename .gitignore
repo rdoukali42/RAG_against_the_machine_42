@@ -17,6 +17,7 @@
 
 # Python environments, caches and local settings
 /.venv
+/.venv.local
 /.uv-cache/
 /.cache/
 __pycache__/
