@@ -1,0 +1,28 @@
+# Local project materials
+/Project_files/
+/rag-42-steps/
+/en.subject*.pdf
+/notes/
+/tests/
+/moulinette
+/moulinette-ubuntu
+/moulinette-fedora
+
+# Evaluation inputs and generated artifacts
+/data/raw/
+/data/datasets/
+/data/processed/
+/data/output/
+/weights/
+
+# Python environments, caches and local settings
+/.venv
+/.uv-cache/
+/.cache/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.env
+.env.*
+!.env.example
