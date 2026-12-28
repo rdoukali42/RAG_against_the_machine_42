@@ -9,8 +9,8 @@ fail() {
 command -v uv >/dev/null || fail "uv is required. Install uv and retry."
 cd "$(dirname "$0")"
 
-# Reserve space for the environment, lint tools and download cache.
-minimum_mib=256
+# Allow room for scikit-learn, NumPy, SciPy, lint tools and the uv cache.
+minimum_mib=1024
 storage=
 for base in "$HOME/goinfre" "$HOME"; do
     [ -d "$base" ] && [ -w "$base" ] || continue
