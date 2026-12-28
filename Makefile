@@ -1,8 +1,16 @@
-.PHONY: install lint clean
+.PHONY: install run debug lint clean
 
 install:
 	@echo "Installing project dependencies..."
 	@sh install.sh
+
+run:
+	@echo "Starting the RAG CLI..."
+	@uv run python -m src $(ARGS)
+
+debug:
+	@echo "Starting the Python debugger..."
+	@uv run python -m pdb -m src $(ARGS)
 
 lint: export PATH := $(CURDIR)/.venv/bin:$(PATH)
 lint:

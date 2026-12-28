@@ -2,7 +2,7 @@
 name = "rag-against-the-machine"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["joblib", "pydantic>=2,<3", "scikit-learn", "tqdm"]
+dependencies = ["fire", "joblib", "pydantic>=2,<3", "scikit-learn", "tqdm"]
 
 [dependency-groups]
 dev = ["flake8", "mypy"]
