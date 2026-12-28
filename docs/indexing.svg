@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="756" viewBox="0 0 900 756" role="img" aria-labelledby="title description">
+  <title id="title">From vLLM files to the TF-IDF index</title>
+  <desc id="description">Python and text files split into chunks. The index stores tokens and weights alongside the source location of each chunk.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", sans-serif; font-size: 17px; fill: #d7e3ef }
+    .label { font-size: 13px; font-weight: bold; letter-spacing: 2px; fill: #91accc }
+    .title { font-size: 20px; font-weight: bold; fill: #f5f9ff }
+    .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 17px; fill: #83efd2 }
+    .line { fill: none; stroke: #7896b9; stroke-width: 2; marker-end: url(#arrow) }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M1 1L6 4L1 7" fill="none" stroke="#7896b9" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect width="900" height="756" rx="20" fill="#0c1729"/>
+  <g text-anchor="middle">
+    <text x="450" y="34" class="label">SOURCE FILES</text>
+    <text x="450" y="64" class="mono">data/raw/vllm-0.10.1/</text>
+    <path class="line" d="M450 78V90H234V110"/>
+    <path class="line" d="M450 78V90H666V110"/>
+    <rect x="36" y="114" width="396" height="84" rx="12" fill="#162f4d" stroke="#5498da"/>
+    <rect x="468" y="114" width="396" height="84" rx="12" fill="#29264a" stroke="#9584ee"/>
+    <text x="234" y="147" class="title">Python</text>
+    <text x="234" y="176">Classes, functions and methods</text>
+    <text x="666" y="147" class="title">Markdown and text</text>
+    <text x="666" y="176">Headings and paragraphs</text>
+    <path class="line" d="M234 198V218H450V236"/>
+    <path d="M666 198V218H450" stroke="#7896b9" stroke-width="2" fill="none"/>
+    <rect x="36" y="240" width="828" height="84" rx="12" fill="#16253c"/>
+    <text x="450" y="272" class="title">Split into chunks of up to 2,000 characters</text>
+    <text x="450" y="303" class="mono">max_model_len = 4096</text>
+    <path class="line" d="M314 324V360"/>
+    <path class="line" d="M744 324V360"/>
+    <rect x="36" y="364" width="556" height="88" rx="12" fill="#123338" stroke="#45bca6"/>
+    <text x="314" y="397" class="title">Extract tokens</text>
+    <text x="314" y="428" class="mono">max_model_len · max · model · len · 4096</text>
+    <path class="line" d="M314 452V484"/>
+    <rect x="36" y="488" width="556" height="88" rx="12" fill="#123338" stroke="#45bca6"/>
+    <text x="314" y="522" class="title">Compute TF-IDF weights</text>
+    <text x="314" y="552">One row per chunk, one column per unique token</text>
+    <rect x="624" y="364" width="240" height="212" rx="12" fill="#302b28" stroke="#d9a25c"/>
+    <text x="744" y="408" class="title">Keep the source</text>
+    <text x="744" y="451">File path</text>
+    <text x="744" y="481">Start character</text>
+    <text x="744" y="511">End character</text>
+    <path class="line" d="M314 576V610"/>
+    <path class="line" d="M744 576V610"/>
+    <rect x="36" y="614" width="828" height="114" rx="12" fill="#16253c" stroke="#6482a5"/>
+    <text x="450" y="645" class="mono">data/processed/index.joblib</text>
+    <path d="M310 665V712M591 665V712" stroke="#44607c"/>
+    <text x="174" y="682" class="label">VECTORIZER</text>
+    <text x="174" y="708">Vocabulary and IDF</text>
+    <text x="450" y="682" class="label">MATRIX</text>
+    <text x="450" y="708">Sparse TF-IDF weights</text>
+    <text x="728" y="682" class="label">SOURCES</text>
+    <text x="728" y="708">One location per row</text>
+  </g>
+</svg>

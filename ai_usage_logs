@@ -4,3 +4,5 @@ For src/models.py, I had Codex to run another few tests. It caught a weird case 
 
 
 I also used Codex to write a few more tests and make some dummy files to test with.
+
+I asked Codex to sum up what I’ve done so far in the README and draw a diagram of how it all works.
