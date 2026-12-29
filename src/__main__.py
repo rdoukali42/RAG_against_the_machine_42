@@ -6,9 +6,9 @@ import fire
 
 from src.indexer import build_index, load_index
 from src.models import (
-    MinimalSearchResults, StudentSearchResults, UnansweredQuestion,
+    MinimalSearchResults, RagDataset, StudentSearchResults, UnansweredQuestion,
 )
-from src.retriever import retrieve
+from src.retriever import retrieve, retrieve_dataset
 
 
 def index(
@@ -57,8 +57,37 @@ def search(
         print(f"{source.file_path} [{span}]")
 
 
+@fire.decorators.SetParseFn(str, "dataset_path", "save_directory", "index_dir")
+def search_dataset(
+    dataset_path: str,
+    k: int = 5,
+    save_directory: str | None = None,
+    index_dir: str = "data/processed",
+) -> None:
+    """Search a JSON dataset and keep its filename in the output directory."""
+    path = Path(dataset_path)
+    if save_directory is None:
+        directory = Path("data/output/search_results") / path.parent.name
+    elif save_directory.strip():
+        directory = Path(save_directory)
+    else:
+        raise ValueError("Output directory cannot be empty")
+    target = directory / path.name
+    if target.exists() and target.samefile(path):
+        raise ValueError("Choose a separate output directory for results")
+    dataset = RagDataset.model_validate_json(path.read_bytes())
+    output = retrieve_dataset(dataset, load_index(index_dir), k)
+    directory.mkdir(parents=True, exist_ok=True)
+    target.write_text(output.model_dump_json(indent=2), encoding="utf-8")
+    print(f"Saved student_search_results to {target}")
+
+
 if __name__ == "__main__":
     try:
-        fire.Fire({"index": index, "search": search})
+        fire.Fire({
+            "index": index,
+            "search": search,
+            "search_dataset": search_dataset,
+        })
     except (OSError, ValueError) as error:
         raise SystemExit(f"Error: {error}") from None
