@@ -1,4 +1,4 @@
-"""Pydantic models for the supplied RAG datasets."""
+"""Pydantic models for RAG datasets and search results."""
 
 from uuid import uuid4
 
@@ -40,3 +40,18 @@ class RagDataset(BaseModel):
     """Group answered or unanswered questions in their original order."""
 
     rag_questions: list[AnsweredQuestion | UnansweredQuestion]
+
+
+class MinimalSearchResults(BaseModel):
+    """Keep the original question and its sources in retrieval order."""
+
+    question_id: str
+    question: str
+    retrieved_sources: list[MinimalSource]
+
+
+class StudentSearchResults(BaseModel):
+    """Group search results with the requested number of hits per question."""
+
+    search_results: list[MinimalSearchResults]
+    k: int

@@ -4,7 +4,11 @@ from pathlib import Path
 
 import fire
 
-from src.indexer import build_index
+from src.indexer import build_index, load_index
+from src.models import (
+    MinimalSearchResults, StudentSearchResults, UnansweredQuestion,
+)
+from src.retriever import retrieve
 
 
 def index(
@@ -22,8 +26,39 @@ def index(
     print(f"Ingestion complete! Indices saved under {Path(output_dir)}/")
 
 
+@fire.decorators.SetParseFn(str, "query", "index_dir", "save_directory")
+def search(
+    query: str,
+    k: int = 5,
+    index_dir: str = "data/processed",
+    save_directory: str = "data/output/search_results",
+) -> None:
+    """Print ranked source spans and save one question to search.json."""
+    if not index_dir.strip() or not save_directory.strip():
+        raise ValueError("Index and output directories must be paths")
+    question = UnansweredQuestion(question=query)
+    sources = retrieve(query, load_index(index_dir), k)
+    result = MinimalSearchResults(
+        question_id=question.question_id,
+        question=query,
+        retrieved_sources=sources,
+    )
+    output = StudentSearchResults(search_results=[result], k=k)
+    directory = Path(save_directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "search.json").write_text(
+        output.model_dump_json(indent=2), encoding="utf-8"
+    )
+
+    if not sources:
+        print("No matching sources.")
+    for source in sources:
+        span = f"{source.first_character_index}:{source.last_character_index}"
+        print(f"{source.file_path} [{span}]")
+
+
 if __name__ == "__main__":
     try:
-        fire.Fire({"index": index})
+        fire.Fire({"index": index, "search": search})
     except (OSError, ValueError) as error:
         raise SystemExit(f"Error: {error}") from None
