@@ -4,6 +4,7 @@ from pathlib import Path
 
 import fire
 
+from src.evaluator import evaluate_dataset
 from src.indexer import build_index, load_index
 from src.models import (
     MinimalSearchResults, RagDataset, StudentSearchResults, UnansweredQuestion,
@@ -82,12 +83,24 @@ def search_dataset(
     print(f"Saved student_search_results to {target}")
 
 
+@fire.decorators.SetParseFn(str, "student_search_results_path", "dataset_path")
+def evaluate(student_search_results_path: str, dataset_path: str) -> None:
+    """Print recall at the available cutoffs against an answered dataset."""
+    results = StudentSearchResults.model_validate_json(
+        Path(student_search_results_path).read_bytes()
+    )
+    dataset = RagDataset.model_validate_json(Path(dataset_path).read_bytes())
+    for k, score in evaluate_dataset(results, dataset).items():
+        print(f"Recall@{k}: {score:.3f} ({score:.1%})")
+
+
 if __name__ == "__main__":
     try:
         fire.Fire({
             "index": index,
             "search": search,
             "search_dataset": search_dataset,
+            "evaluate": evaluate,
         })
     except (OSError, ValueError) as error:
         raise SystemExit(f"Error: {error}") from None
